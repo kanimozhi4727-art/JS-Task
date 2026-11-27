@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let status = true;
+        let name, acc_no, pin;
+        let balance=0;
+        while (status) {
+            let choice = Number(prompt(
+                "Enter your input choice(1-5) [1.Create account, 2.Deposit, 3.Withdraw, 4.Check balance, 5.Exit]:"
+            ));
+            if(choice==1){
+                name=prompt("Enter your name:");
+                acc_no=Number(prompt("Enter your account number:"));
+                pin=Number(prompt("Enter your pin number:"));
+                balance=0;
+                alert("Account created successfully!");
+            } else if(choice==2){
+                let acc1=Number(prompt("Enter your account number:"));
+                let pin1=Number(prompt("Enter your pin number:"));
+                if (acc1==acc_no){
+                    if(pin==pin1){
+                        let deposit=Number(prompt("Enter the amount to deposit:"));
+                        balance+=deposit;
+                        alert("Amount deposited successfully! Your current balance is: "+balance);
+                    } else{
+                        alert("Invalid pin number!");
+                    }
+                } else{
+                    alert("Invalid account number");
+                }
+            } else if(choice==3){
+                let acc2=Number(prompt("Enter your account number:"));
+                let pin2=Number(prompt("Enter your pin number:"));
+                if(acc2==acc_no){
+                    if(pin2==pin){
+                        let amount=Number(prompt("Enter the amount to withdraw:"));
+                        if(amount<=balance){
+                            balance-=amount;
+                            alert("Amount withdrawn successfully. Your current balance is: "+balance);
+                        } else{
+                            alert("Insufficient balance!");
+                        }
+                    } else{
+                        alert("Invalid pin number");
+                    }
+                } else{
+                    alert("Invalid account number");
+                }
+            } else if(choice==4){
+                let acc3=Number(prompt("Enter your account number:"));
+                let pin3=Number(prompt("Enter your pin number:"));
+                if(acc3==acc_no){
+                    if(pin3==pin){
+                        alert("Your current balance is "+balance);
+                    } else{
+                        alert("Invalid pin number");
+                    }
+                } else{
+                    alert("Invalid account number");
+                }
+            } else if(choice==5){
+                status=false;
+                alert("Thank you for using our services.");
+            } else{
+                alert("Invalid input choice! Please enter valid chice (1-5)");
+            }
+
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let cart = [{
+                id: 1,
+                product: "Laptop",
+                price: 50000
+            },
+            {
+                id: 2,
+                product: "Mouse",
+                price: 500
+            },
+            {
+                id: 3,
+                product: "Keyboard",
+                price: 1500
+            }
+        ];
+        let status = true;
+        while (status) {
+            let choice = Number(prompt(
+                "Enter the choice(1-6) [1.Add, 2.Remove, 3.Search, 4.Display products, 5.Display number of products, 6.Exit]:"
+            ));
+            if(choice==1){
+                let id1=cart.length+1;
+                let product1=prompt("Enter the product name:");
+                let price1=Number(prompt("Enter the price of the product:"));
+                cart.push({id:id1, product:product1, price:price1});
+                alert("The products added to cart successfully");
+            } else if(choice==2){
+                cart.pop();
+                alert("The last product is removed from the cart.");
+            } else if(choice==3){
+                let search=prompt("Enter the product name you want to search:");
+                let found=cart.find(pro=>pro.product.toLowerCase()==search.toLowerCase());
+                if(found){
+                    alert("The product found in the cart");
+                } else{
+                    alert("The product is not found in the cart");
+                }
+            } else if(choice==4){
+                for(let pro of cart){
+                    console.log(`ID:${pro.id}, Product:${pro.product}, Price:${pro.price}`);
+                }
+            } else if(choice==5){
+                alert(`The total number of products in the cart is: ${cart.length}`);
+            } else if(choice==6){
+                alert("Thanks for using the application");
+                status=false;
+            } else{
+                alert("Invalid input. Please choose valid choice(1-6)");
+            }
+        }
+    </script>
+</body>
+
+</html>

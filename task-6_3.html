@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let employees = [{
+                id: 101,
+                name: "Arun",
+                salary: 30000
+            },
+            {
+                id: 102,
+                name: "Priya",
+                salary: 45000
+            },
+            {
+                id: 103,
+                name: "Kumar",
+                salary: 40000
+            }
+        ];
+        let status = true;
+        while (status) {
+            let choice = Number(prompt("Enter the choice(1-5) [1.Add, 2.Search, 3.Remove, 4.Display, 5.Exit]:"));
+            if(choice==1){
+                let id1=employees.length+1;
+                let name1=prompt("Enter the name of employee:");
+                let salary1=Number(prompt("Enter the salary of employee:"));
+                if(employees.length<=5){
+                    employees.push({id:id1, name:name1, salary:salary1});
+                    alert("Employee added successfully to the list");
+                } else{
+                    alert("Cannot add employee the list reaches its limit.");
+                }
+            } else if(choice==2){
+                let search=prompt("Enter the name of the employee need to search:");
+                let found=employees.find(emp=>emp.name.toLowerCase()==search.toLowerCase());
+                if(found){
+                    alert("The employee found in the list");
+                } else{
+                    alert("The employee not found in the list");
+                }
+            } else if(choice==3){
+                employees.pop();
+                alert("The last employee is removed from the list");
+            } else if(choice==4){
+                for(let emp of employees){
+                    console.log(`ID:${emp.id}, Name:${emp.name}, Salary:${emp.salary}`);
+                }
+            }
+             else if(choice==5){
+                alert("Thanks for using application. ");
+                status=false;
+            } else{
+                alert("Invalid input.Please enter the valid input choice(1-5)")
+            }
+        }
+    </script>
+</body>
+
+</html>

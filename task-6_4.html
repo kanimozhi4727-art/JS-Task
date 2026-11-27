@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let bookings = [{
+                id: 1,
+                customer: "Arun",
+                seats: 2
+            },
+            {
+                id: 2,
+                customer: "Priya",
+                seats: 3
+            },
+            {
+                id: 3,
+                customer: "Kumar",
+                seats: 1
+            }
+        ];
+        let status = true;
+        while (status) {
+            let choice = Number(prompt(
+                "Enter the choice(1-6) [1.Add, 2.Cancel, 3.Search, 4.Display bookings, 5.Display number of bookings, 6.Exit]:"
+            ));
+            if(choice==1){
+                let id1=bookings.length+1;
+                let name1=prompt("Enter the name of the customer:");
+                let seat1=Number(prompt("Enter the number of seats:"));
+                bookings.push({id:id1, customer:name1, seats:seat1});
+                alert("Booking added successfully.");
+            } else if(choice==2){
+                bookings.pop();
+                alert("The last booking is cancelled.");
+            } else if(choice==3){
+                let search=prompt("Enter the customer name to search:");
+                let found=bookings.find(book=>book.customer.toLowerCase()==search.toLowerCase());
+                if(found){
+                    alert("The booking found in the list");
+                } else{
+                    alert("The booking is not found in the list");
+                }
+            } else if(choice==4){
+                for(let book of bookings){
+                    console.log(`ID:${book.id}, Customer Name:${book.customer}, Seats:${book.seats}`);
+                }
+            } else if(choice==5){
+                alert(`The total number of bookings is: ${bookings.length}`);
+            } else if(choice==6){
+                alert("Thanks for using the application");
+                status=false;
+            } else{
+                alert("Invalid input.Please choose valid choice(1-6)");
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let students = [{
+                id: 1,
+                name: "Arun",
+                mark: 85
+            },
+            {
+                id: 2,
+                name: "Priya",
+                mark: 90
+            },
+            {
+                id: 3,
+                name: "Kumar",
+                mark: 75
+            }
+        ];
+        let status = true;
+        while (status) {
+            let choice = Number(prompt(
+                "Enter the input choice(1-6) [1.Add, 2.Search, 3.Delete last student, 4.Display students, 5.Display number of students, 6.Exit]:"
+                ));
+            if(choice==1){
+                let id1=students.length+1;
+                let name1=prompt("Enter the name of the student:");
+                let mark1=Number(prompt("Enter the mark of the student:"));
+                students.push({id:id1, name:name1, mark:mark1});
+                alert("The student added successfully");
+            } else if(choice==2){
+                let search=prompt("Enter the name of the student to search:");
+                let found=students.find(student=>student.name.toLowerCase()==search.toLowerCase());
+                if(found){
+                    alert("The student found in the list");
+                } else{
+                    alert("The student is not found in the list");
+                }
+                
+            } else if(choice==3){
+                students.pop();
+                alert("The last student was successfully removed from the list");
+            } else if(choice==4){
+                for(let student of students){
+                    console.log(`ID: ${student.id}, Name: ${student.name}, Mark:${student.mark}`);
+                }
+            } else if(choice==5){
+                alert("The total number of students in the list is: "+students.length);
+            } else if(choice==6){
+                alert("Thanks for using the application.");
+                status=false;
+            } else{
+                alert("Invalid input.Please enter the valid input choice(1-6)");
+            }
+        }
+    </script>
+</body>
+
+</html>

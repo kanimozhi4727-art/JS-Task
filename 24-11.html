@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .heli{
+            border:none;
+            width:200px;
+            height:200px;
+            position:absolute;
+            left:0px;
+            top:0px;
+        }
+        .heli img{
+            width:100%;
+            height:100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="heli" id="helic">
+        <img src="./heliimg.gif" alt="">
+    </div>
+    <script>
+        let left=0;
+        let tops=0;
+        let helicopter=document.getElementById("helic");
+        document.addEventListener("keyup",function(event){
+            console.log("Key pressed "+event.key);
+            if (event.key==="ArrowRight"){
+                left+=10;
+            }
+            else if(event.key==="ArrowLeft"){
+                left-=10;
+            }
+            else if(event.key==="ArrowUp"){
+                tops-=10;
+            }
+            else if(event.key==="ArrowDown"){
+                tops+=10;
+            }
+            helicopter.style.left=left+"px";
+            helicopter.style.top=tops+"px";
+
+        })
+        document.addEventListener("click",function(event){
+            console.log("Mouse clicked event occured",event.clientX,event.clientY);
+            helicopter.style.left=event.clientX+"px";
+            helicopter.style.top=event.clientY+"px";
+            helicopter.style.transition="all 2s ease-in-out";
+            helicopter.style.transform="rotate(360deg)";
+        })    
+    </script>
+</body>
+</html>

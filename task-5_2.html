@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let num=Number(prompt("Enter the number:"));
+        let total=0;
+        let digit;
+        while(num>0){
+            digit=num%10;
+            total+=digit;
+            num=Math.floor(num/10);
+
+        }
+        alert("The sum of digits is: "+total);
+    </script>
+</body>
+</html>

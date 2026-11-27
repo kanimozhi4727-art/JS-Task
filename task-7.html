@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let accounts = [{
+                accountNo: 101,
+                name: "Arun",
+                pin: 1234,
+                balance: 10000
+            },
+            {
+                accountNo: 102,
+                name: "Kumar",
+                pin: 2345,
+                balance: 5000
+            },
+            {
+                accountNo: 103,
+                name: "Priya",
+                pin: 3456,
+                balance: 20000
+            }
+        ];
+        let acc_no=Number(prompt("Enter the account number:"));
+        let pin_no=null;
+        let found=false;
+        for(let acc of accounts){
+            if(acc_no==acc.accountNo){
+                found=true;
+                pin_no=Number(prompt("Enter the pin number:"));
+                if(pin_no==acc.pin){
+                    let amnt=Number(prompt("Enter the amount to withdraw:"));
+                    if(amnt<=acc.balance){
+                        if(amnt%100==0){
+                            acc.balance-=amnt;
+                            alert(`The amount of ${amnt} is withdrawn from the account. Your current balance is: ${acc.balance}`);
+                        } else{
+                            alert("Enter amount in multiples of 100");
+                        }
+                    } else{
+                        alert("Insufficient balance");
+                    }
+                } else{
+                    alert("Incorrect pin number");
+                }
+                break;
+            } 
+        }
+        if(!found){
+            alert("The account number is not found in the list");
+        }
+    </script>
+</body>
+
+</html>

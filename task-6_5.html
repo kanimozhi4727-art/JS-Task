@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let books = [{
+                id: 1,
+                title: "JavaScript",
+                author: "John"
+            },
+            {
+                id: 2,
+                title: "Python",
+                author: "David"
+            },
+            {
+                id: 3,
+                title: "Java",
+                author: "Robert"
+            }
+        ];
+        let status = true;
+        while (status) {
+            let choice = Number(prompt(
+                "Enter the choice(1-6): [1.Add, 2.Remove, 3.Search, 4.Display books, 5.Display the number of books, 6.Exit]:"
+            ));
+            if(choice==1){
+                let id1=books.length+1;
+                let title1=prompt("Enter the name of book:");
+                let author1=prompt("Enter the author name:");
+                books.push({id:id1, title:title1, author:author1});
+                alert("The book added successfully");
+            } else if(choice==2){
+                books.pop();
+                alert("The last book is removed from the list");
+            } else if(choice==3){
+                let search=prompt("Enter the book name to search:");
+                let found=books.find(bk=>bk.title.toLowerCase()==search.toLowerCase());
+                if(found){
+                    alert("The books found in the list");
+                } else{
+                    alert("The book not found in the list");
+                }
+            } else if(choice==4){
+                for(let bk of books){
+                    console.log(`ID:${bk.id}, Title:${bk.title}, Author:${bk.author}`);
+                }
+            } else if(choice==5){
+                alert(`The number of books in the list is: ${books.length}`);
+            } else if(choice==6){
+                alert("Thanks for using the application");
+                status=false;
+            } else{
+                alert("Invalid input.Please enter choice (1-6)");
+            }
+        }
+    </script>
+</body>
+
+</html>

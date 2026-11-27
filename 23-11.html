@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .form{
+            margin-left:400px;
+            margin-top:100px;
+            border:1px solid black;
+            width:300px;
+            height:300px;
+            border-radius: 10px;
+            padding-left:100px;
+            padding-top:40px;
+        }
+        .form button{
+            margin-left:90px;
+            margin-top:10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form">
+        <form action="">
+            <label for="name">Name</label>
+            <input type="text" placeholder="Enter your name" id="name"> <br> <br>
+            <label for="age">Age</label>
+            <input type="text" placeholder="Enter your age" id="age"> <br> <br>
+            <label for="DOB">Date of Birth</label>
+            <input type="text" placeholder="Enter your DOB:" id="dob"> <br> <br>
+            <label for="Degree">Degree</label>
+            <input type="text" placeholder="Enter your degree" id="degree"> <br> <br>
+            <label for="clg">College</label>
+            <input type="text" placeholder="Enter your college" id="clg"> <br> <br>
+            <button type="button" id="button-1">Submit</button>
+        </form>
+
+    </div>
+    <script>
+        let sname=document.getElementById("name");
+        let sage=document.getElementById("age");
+        let sdob=document.getElementById("dob");
+        let sdegree=document.getElementById("degree");
+        let sclg=document.getElementById("clg");
+        let btn=document.getElementById("button-1");
+        btn.addEventListener("click",function(){
+            console.log("Form submitted")
+            console.log("Name:"+sname.value);
+            console.log("Age:"+sage.value);
+            console.log("DOB:"+sdob.value);
+            console.log("Degree:"+sdegree.value);
+            console.log("College:"+sclg.value);
+        })
+           
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let balance=2000;
+        let amnt=Number(prompt("Enter the amount to withdraw:"));
+        if (amnt<2000){
+            balance=balance-amnt;
+            alert("Your transaction is successful, your remaining balance is: "+balance);
+        } else{
+            alert("Insufficient balance, your current balance is: "+balance);
+        }
+    </script>
+</body>
+</html>

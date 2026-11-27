@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let num=Number(prompt("Enter the number:"));
+        let digit;
+        let rev="";
+        while (num>0){
+            digit=num%10;
+            rev+=digit;
+            num=Math.floor(num/10);
+        }
+        alert("The reversed number is: "+rev);
+    </script>
+</body>
+</html>

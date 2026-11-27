@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <p id="para">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam veritatis, praesentium eius laborum quia
+            explicabo, labore, velit sed reiciendis esse omnis! Nobis sed a necessitatibus illum nisi ipsam iure veniam?
+            Assumenda itaque qui natus totam! Porro molestias ea vero fugiat obcaecati atque reprehenderit doloribus
+            maiores amet aperiam quo, illum, officia alias hic. Corrupti dignissimos commodi tempora voluptatem
+            assumenda voluptatum libero accusamus minima itaque, reprehenderit eveniet blanditiis! Quidem ullam
+            molestias nam, quae aliquid eaque ducimus omnis adipisci asperiores nostrum a dolore ex, iure similique
+            obcaecati maiores! Consequuntur saepe iusto tempora eum accusantium aut ipsam suscipit quo corrupti? In
+            laudantium iusto sit.</p>
+        <button type="button" id="button-1">Change text</button>
+        <button type="button" id="button-2">Reset</button>
+        <button type="button" id="red">Red color</button>
+        <button type="button" id="blue">blue color</button>
+        <button type="button" id="green">Green color</button>
+        <button type="button" id="purple">Purple color</button>
+        <button type="button" id="pink">Pink color</button>
+        <br> <br>
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter the password">
+        <button type="button" id="button-3">Show</button> <br> <br>
+        <textarea name="" id="" style="width:300px; height:200px"></textarea>
+        
+    </div>
+    <script>
+        let parag=document.getElementById("para");
+        let btn=document.getElementById("button-1");
+        const original=para.innerText;
+        let btn1=document.getElementById("button-2");
+        let red1=document.getElementById("red");
+        let blue1=document.getElementById("blue");
+        let green1=document.getElementById("green");
+        let purple1=document.getElementById("purple");
+        let pink1=document.getElementById("pink");
+        const btn3=document.getElementById("button-3");
+        const passw=document.getElementById("password");
+        
+        btn.addEventListener("click",function(){
+            input=prompt("Enter the text or sentence:");
+            parag.innerText=input;
+        })
+        btn1.addEventListener("click",function(){
+            parag.innerText=original;
+        })
+        red1.addEventListener("click",function(){
+            document.body.style.backgroundColor="red";
+        })
+        blue1.addEventListener("click",function(){
+            document.body.style.backgroundColor="blue";
+        }) 
+        green1.addEventListener("click",function(){
+            document.body.style.backgroundColor="green";
+        })
+        purple1.addEventListener("click",function(){
+            document.body.style.backgroundColor="purple";
+        })
+        pink1.addEventListener("click",function(){
+            document.body.style.backgroundColor="pink";
+        })
+
+        btn3.addEventListener("click",function(){
+            if(passw.type==="password"){
+                passw.type="text";
+                btn3.innerText="Hide";
+            } else{
+                passw.type="password";
+                btn3.innerText="Show";
+            }
+        })
+        
+    </script>
+</body>
+
+</html>
